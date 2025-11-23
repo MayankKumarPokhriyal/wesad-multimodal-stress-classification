@@ -1,0 +1,40 @@
+data:
+	raw_dir: "data/raw"
+	processed_dir: "data/processed"
+	window_size_seconds: 60
+	window_overlap_seconds: 30
+	device: "both"
+	# Optional subject lists; fill with subject IDs once preprocessing is complete.
+	train_subjects: []
+	val_subjects: []
+	test_subjects: []
+
+training:
+	batch_size: 64
+	num_epochs: 30
+	learning_rate: 0.001
+	weight_decay: 0.0001
+	device: "cuda"
+	num_workers: 4
+	seed: 42
+	num_classes: 3
+	scheduler:
+		type: "reduce_on_plateau"
+		factor: 0.5
+		patience: 3
+
+model:
+	num_channels: XX  # placeholder; update after preprocessing confirms total channels
+	cnn_channels: [32, 64]
+	cnn_kernel_sizes: [5, 3]
+	gru_hidden_size: 128
+	gru_num_layers: 2
+	transformer_hidden_dim: 128
+	transformer_num_heads: 4
+	transformer_num_layers: 2
+	transformer_ff_multiplier: 4
+	dropout: 0.3
+
+logging:
+	results_dir: "results"
+	plots_dir: "results/plots"
